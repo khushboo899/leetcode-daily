@@ -1,14 +1,14 @@
 class Solution {
 public:
     vector<int> getRow(int rowIndex) {
-        vector<int> row(rowIndex + 1, 1);
-        long long prev = 1;
+        vector<int> ans;
+        long long val = 1;
+        ans.push_back(1);
 
-        for (int j = 1; j < rowIndex; j++) {
-            long long curr = prev * (rowIndex - j + 1) / j;
-            row[j] = (int)curr;
-            prev = curr;
+        for (int i = 1; i <= rowIndex; i++) {
+            val = val * (rowIndex - i + 1) / i;
+            ans.push_back(val);
         }
-        return row;
+        return ans;
     }
 };
